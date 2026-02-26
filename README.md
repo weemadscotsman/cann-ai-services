@@ -1,27 +1,61 @@
-# Services
+# CANN.ON.AI Services
 
-> TypeScript service layer collection.
-
-## Overview
-
-A collection of TypeScript services for various backend operations.
+TypeScript service layer for AI provider management and tool orchestration.
 
 ## Services
 
-- `geminiService.ts` - Gemini API integration
-- `providerManager.ts` - Provider management
-- `storageService.ts` - Storage operations
-- `toolBridge.ts` - Tool bridging utilities
-- `toolRegistry.ts` - Tool registration
+| Service | Description |
+|---------|-------------|
+| `geminiService.ts` | Google Gemini API integration |
+| `providerManager.ts` | Multi-provider AI management |
+| `storageService.ts` | Data persistence layer |
+| `toolBridge.ts` | Tool-to-AI bridge interface |
+| `toolRegistry.ts` | Tool registration system |
+| `toolRouter.ts` | Tool routing/dispatch |
+
+## Tech Stack
+
+- TypeScript
+- Google Gemini API
+- Modular service architecture
 
 ## Usage
 
-Import and use individual services as needed:
-
 ```typescript
-import { geminiService } from './geminiService';
+import { geminiService } from './services/geminiService';
+import { providerManager } from './services/providerManager';
+
+// Initialize provider
+const provider = providerManager.getProvider('gemini');
+
+// Generate content
+const response = await geminiService.generate(prompt);
+```
+
+## Architecture
+
+```
+┌─────────────────┐
+│   toolRouter    │
+└────────┬────────┘
+         │
+    ┌────┴────┐
+    ▼         ▼
+┌────────┐ ┌─────────┐
+│toolBridge│ │toolRegistry│
+└────┬───┘ └────┬────┘
+     │          │
+     └────┬─────┘
+          ▼
+   ┌──────────────┐
+   │ providerManager│
+   └──────┬───────┘
+          ▼
+    ┌──────────┐
+    │ geminiService│
+    └──────────┘
 ```
 
 ## License
 
-MIT
+Copyright (c) CANN.ON.AI
